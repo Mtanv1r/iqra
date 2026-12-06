@@ -1,0 +1,94 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Amiri } from "next/font/google";
+
+const amiri = Amiri({ subsets: ["arabic", "latin"], weight: ["400", "700"] });
+
+const navLinks = [
+    { href: "/", label: "Home" },
+    { href: "/all-books", label: "All Books" },
+    { href: "/add-book", label: "Add Book" },
+    { href: "/my-books", label: "My Books" },
+    { href: "/my-borrow", label: "My Borrow" },
+];
+
+const css = `
+.nav-header { position: sticky; top: 0; z-index: 50; padding: 12px 16px; }
+.nav-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; max-width: 1200px; margin: 0 auto; padding: 10px 20px; background: rgba(255,255,255,0.06); border: 1px solid rgba(212,175,55,0.35); border-radius: 16px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.nav-logo { justify-self: start; display: flex; align-items: center; gap: 8px; text-decoration: none; color: #d4af37; }
+.nav-arabic { font-size: 34px; font-weight: 700; line-height: 1.2; }
+.nav-name { font-size: 22px; }
+.nav-menu { display: contents; }
+.nav-links { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.nav-link, .nav-signin, .nav-signup { display: block; padding: 8px 12px; border: 1px solid transparent; border-radius: 8px; text-decoration: none; text-align: center; white-space: nowrap; color: #f5efdc; }
+.nav-link:hover, .nav-link.active { color: #d4af37; background: rgba(212,175,55,0.12); }
+.nav-auth { justify-self: end; display: flex; gap: 10px; }
+.nav-signin { border-color: #d4af37; }
+.nav-signin:hover { background: rgba(212,175,55,0.12); }
+.nav-signup { background: #d4af37; color: #06251f; }
+.nav-signup:hover { background: #e6c458; }
+.nav-toggle { display: none; justify-self: end; background: transparent; border: 1px solid #d4af37; border-radius: 8px; color: #d4af37; font-size: 20px; padding: 6px 12px; cursor: pointer; }
+@media (max-width: 1024px) {
+    .nav-bar { grid-template-columns: 1fr auto; }
+    .nav-toggle { display: block; }
+    .nav-menu { display: none; grid-column: 1 / -1; }
+    .nav-menu.open { display: flex; flex-direction: column; gap: 12px; }
+    .nav-links { flex-direction: column; }
+    .nav-auth { justify-self: stretch; flex-direction: column; }
+}
+`;
+
+const Navbar = () => {
+    const [isOpen, setIsOpen] = useState(false);
+    const pathname = usePathname();
+    const closeMenu = () => setIsOpen(false);
+
+    return (
+        <header className="nav-header">
+            <style>{css}</style>
+
+            <nav className="nav-bar">
+                <Link href="/" className={`nav-logo ${amiri.className}`} onClick={closeMenu}>
+                    <span lang="ar" dir="rtl" className="nav-arabic">اقرأ</span>
+                    <span className="nav-name">Iqra</span>
+                </Link>
+
+                <button
+                    type="button"
+                    className="nav-toggle"
+                    onClick={() => setIsOpen(!isOpen)}
+                    aria-label="Toggle menu"
+                    aria-expanded={isOpen}
+                >
+                    {isOpen ? "✕" : "☰"}
+                </button>
+
+                <div className={`nav-menu ${isOpen ? "open" : ""}`}>
+                    <ul className="nav-links">
+                        {navLinks.map((link) => (
+                            <li key={link.href}>
+                                <Link
+                                    href={link.href}
+                                    onClick={closeMenu}
+                                    className={`nav-link ${pathname === link.href ? "active" : ""}`}
+                                >
+                                    {link.label}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+
+                    <div className="nav-auth">
+                        <Link href="/signin" className="nav-signin" onClick={closeMenu}>Sign In</Link>
+                        <Link href="/signup" className="nav-signup" onClick={closeMenu}>Sign Up</Link>
+                    </div>
+                </div>
+            </nav>
+        </header>
+    );
+};
+
+export default Navbar;
