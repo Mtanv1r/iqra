@@ -62,6 +62,19 @@ const AddBookPage = () => {
         e.preventDefault();
         setError("");
 
+
+        const formData= new FormData(e.target)
+        const data=Object.fromEntries(formData.entries()) 
+        console.log(data)
+
+
+
+
+
+
+
+
+
         if (!imageFile) {
             setError("Please choose a book image.");
             return;
