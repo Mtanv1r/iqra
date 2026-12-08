@@ -7,6 +7,17 @@ const categories = ["Fiction", "Science", "History", "Kids", "Others"];
 // TODO: replace with the logged in user when you add authentication
 const user = { name: "User Name", email: "user@example.com" };
 
+export interface BookFormData {
+    title: string;
+    author: string;
+    category: string;
+    description: string;
+    userName: string;
+    userEmail: string;
+}
+
+
+
 const css = `
 .ab-wrap { display: flex; justify-content: center; padding: 24px 16px; }
 .ab-form { width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 18px; padding: 32px 28px; background: rgba(255,255,255,0.06); border: 1px solid rgba(212,175,55,0.35); border-radius: 16px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #f5efdc; }
@@ -63,8 +74,16 @@ const AddBookPage = () => {
         setError("");
 
 
-        const formData= new FormData(e.target)
-        const data=Object.fromEntries(formData.entries()) 
+        const formData= new FormData(e.currentTarget)
+        // const data=Object.fromEntries(formData.entries()) 
+          const data: BookFormData = {
+        title: formData.get("title") as string,
+        author: formData.get("author") as string,
+        category: formData.get("category") as string,
+        description: formData.get("description") as string,
+        userName: formData.get("userName") as string,
+        userEmail: formData.get("userEmail") as string,
+    };
         console.log(data)
 
 
