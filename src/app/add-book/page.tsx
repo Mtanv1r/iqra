@@ -84,7 +84,23 @@ const AddBookPage = () => {
         userName: formData.get("userName") as string,
         userEmail: formData.get("userEmail") as string,
     };
-        console.log(data)
+
+
+
+    // http://localhost:3000/add-book
+    const res= await fetch(" http://localhost:9999/add-book",{
+        method:"post",
+        headers:{'Content-Type':'application/json',},
+        body:JSON.stringify(data)
+    })
+    const value=await res.json()
+
+    console.log(value)
+
+
+
+    // user data 
+        // console.log(data)
 
 
 
