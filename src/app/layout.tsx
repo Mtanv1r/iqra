@@ -34,9 +34,11 @@
 //     </html>
 //   );
 // }
+
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Amiri, Poppins } from "next/font/google";
+import { Toaster } from "react-hot-toast";
 
 import "./globals.css";
 import Navbar from "./components/Navbar";
@@ -58,6 +60,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 <Navbar></Navbar>        
         {children}
 <Footer></Footer>
+ <Toaster position="top-center" />
       </body>
     </html>
   );
