@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
+import toast from "react-hot-toast";
+// import { Toaster } from "react-hot-toast";
 
 const categories = ["Fiction", "Science", "History", "Kids", "Others"];
 
@@ -98,7 +100,16 @@ const AddBookPage = () => {
     console.log(value)
 
 
-    
+    if (value.insertedId) {
+    toast.success("Book added successfully");
+    // optional: clear the form and the preview
+    // formElement.reset();
+    setPreview(null);
+    setImageFile(null);
+} else {
+    toast.error("Failed to add book");
+}
+
 
 
 
