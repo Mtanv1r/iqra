@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { authClient } from "../lib/auth-client";
+import { toast } from "react-hot-toast";
 
 const css = `
 .su-wrap { display: flex; justify-content: center; padding: 24px 16px; }
@@ -38,21 +40,8 @@ const validatePassword = (password: string): string => {
 const SignUpPage = () => {
     const [passwordError, setPasswordError] = useState("");
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-
-        const formData = new FormData(e.currentTarget);
-        const name = formData.get("name") as string;
-        const email = formData.get("email") as string;
-        const photoURL = formData.get("photoURL") as string;
-        const password = formData.get("password") as string;
-
-        const error = validatePassword(password);
-        setPasswordError(error);
-        if (error) return; // don't sign up with an invalid password
-
-        // TODO: sign up the user, then go to the login page
-        console.log({ name, email, photoURL, password });
     };
 
     const handleGoogleLogin = () => {
