@@ -17,7 +17,8 @@ const css = `
 .su-input.invalid { border-color: #ff8a80; }
 .su-error { margin: 0; font-size: 13px; color: #ff8a80; }
 .su-btn { padding: 12px; background: #d4af37; color: #06251f; border: 0; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; }
-.su-btn:hover { background: #e6c458; }
+.su-btn:hover { background:
+ #e6c458; }
 .su-divider { display: flex; align-items: center; gap: 12px; font-size: 13px; color: rgba(245,239,220,0.7); }
 .su-divider::before, .su-divider::after { content: ""; flex: 1; height: 1px; background: rgba(212,175,55,0.25); }
 .su-google { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 11px; background: transparent; color: #f5efdc; border: 1px solid #d4af37; border-radius: 8px; font-size: 15px; cursor: pointer; }
@@ -42,6 +43,13 @@ const SignUpPage = () => {
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        const formData= new FormData(e.currentTarget)
+         const user=Object.fromEntries(formData.entries()) as {name:string,email:string,password:string}
+        //  console.log(user)
+        
+
+
+
     };
 
     const handleGoogleLogin = () => {
