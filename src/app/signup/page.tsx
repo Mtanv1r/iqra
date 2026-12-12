@@ -4,6 +4,10 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { authClient } from "../lib/auth-client";
 import { toast } from "react-hot-toast";
+import { name } from "next/dist/server/ci-info";
+import { email } from "better-auth";
+// import { redirect } from "next/dist/client/components/navigation";
+import { redirect } from "next/navigation";
 
 const css = `
 .su-wrap { display: flex; justify-content: center; padding: 24px 16px; }
@@ -44,9 +48,28 @@ const SignUpPage = () => {
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         const formData= new FormData(e.currentTarget)
-         const user=Object.fromEntries(formData.entries()) as {name:string,email:string,password:string}
-        //  console.log(user)
-        
+         const user=Object.fromEntries(formData.entries()) as {name:string,email:string,photourl:string,password:string}
+         console.log(user)
+
+         const { data, error } = await authClient.signUp.email({
+        ...user,
+    })
+    if(data){
+        toast.success("Congratulation!!!",{
+        duration:5000,
+      })
+      console.log(data)
+      // here will be a toast for successing the signup session 
+      redirect("/")
+    }
+       if(error){
+      // here will be the error session 
+       toast.error("Something Went Wrong!!")
+      console.log(error)
+    }
+
+
+  
 
 
 
@@ -64,8 +87,8 @@ const SignUpPage = () => {
                 <h1 className="su-title">Create your account</h1>
 
                 <div className="su-field">
-                    <label className="su-label" htmlFor="name">Name</label>
-                    <input className="su-input" id="name" name="name" type="text" placeholder="Enter your name" required />
+                    <label className="su-label" htmlFor="name" >Name</label>
+                    <input className="su-input" id="name" name="name" type="text"  placeholder="Enter your name" required />
                 </div>
 
                 <div className="su-field">
