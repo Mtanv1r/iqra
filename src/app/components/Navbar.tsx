@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Amiri } from "next/font/google";
+import { authClient } from "../lib/auth-client";
 
 const amiri = Amiri({ subsets: ["arabic", "latin"], weight: ["400", "700"] });
 
@@ -46,6 +47,14 @@ const Navbar = () => {
     const pathname = usePathname();
     const closeMenu = () => setIsOpen(false);
 
+    // user session coming
+    const {data:session} = authClient.useSession()
+    const user = session?.user;
+    console.log(user)
+
+
+
+
     return (
         <header className="nav-header">
             <style>{css}</style>
@@ -81,10 +90,26 @@ const Navbar = () => {
                         ))}
                     </ul>
 
-                    <div className="nav-auth">
+
+
+{/* morning code  */}
+                    {
+                        user ? <>
+                        <h1>{user?.name}</h1>
+                        <div>
+                            {user?.email}
+                            <image>
+                                {user?.image}
+                            </image>
+                        </div>
+                        </> : <>   <div className="nav-auth">
                         <Link href="/signin" className="nav-signin" onClick={closeMenu}>Sign In</Link>
                         <Link href="/signup" className="nav-signup" onClick={closeMenu}>Sign Up</Link>
-                    </div>
+                    </div></>
+                    }
+
+
+
                 </div>
             </nav>
         </header>
