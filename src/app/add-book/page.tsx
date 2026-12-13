@@ -2,12 +2,9 @@
 
 import React, { useState } from "react";
 import toast from "react-hot-toast";
-// import { Toaster } from "react-hot-toast";
+import { authClient } from "../lib/auth-client"
 
 const categories = ["Fiction", "Science", "History", "Kids", "Others"];
-
-// TODO: replace with the logged in user when you add authentication
-const user = { name: "User Name", email: "user@example.com" };
 
 export interface BookFormData {
     title: string;
@@ -16,9 +13,8 @@ export interface BookFormData {
     description: string;
     userName: string;
     userEmail: string;
+    image: string;
 }
-
-
 
 const css = `
 .ab-wrap { display: flex; justify-content: center; padding: 24px 16px; }
@@ -50,6 +46,10 @@ const AddBookPage = () => {
     const [uploading, setUploading] = useState(false);
     const [error, setError] = useState("");
 
+    // logged in user
+    const { data: session } = authClient.useSession();
+    const user = session?.user;
+
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0] ?? null;
         setImageFile(file);
@@ -75,70 +75,54 @@ const AddBookPage = () => {
         e.preventDefault();
         setError("");
 
-
-        const formData= new FormData(e.currentTarget)
-        // const data=Object.fromEntries(formData.entries()) 
-          const data: BookFormData = {
-        title: formData.get("title") as string,
-        author: formData.get("author") as string,
-        category: formData.get("category") as string,
-        description: formData.get("description") as string,
-        userName: formData.get("userName") as string,
-        userEmail: formData.get("userEmail") as string,
-    };
-
-
-
-    // http://localhost:3000/add-book
-    const res= await fetch(" http://localhost:9999/add-book",{
-        method:"post",
-        headers:{'Content-Type':'application/json',},
-        body:JSON.stringify(data)
-    })
-    const value=await res.json()
-
-    console.log(value)
-
-
-    if (value.insertedId) {
-    toast.success("Book added successfully");
-    // optional: clear the form and the preview
-    // formElement.reset();
-    setPreview(null);
-    setImageFile(null);
-} else {
-    toast.error("Failed to add book");
-}
-
-
-
-
-    // user data 
-        // console.log(data)
-
-
-
-
-
-
-
-
+        if (!user) {
+            setError("Please sign in to add a book.");
+            return;
+        }
 
         if (!imageFile) {
             setError("Please choose a book image.");
             return;
         }
 
+        const formElement = e.currentTarget;
+        const formData = new FormData(formElement);
+
         try {
             setUploading(true);
+
+            // 1. upload the image to imgbb
             const imageUrl = await uploadImage(imageFile);
 
-            // imageUrl is what you save in MongoDB
-            console.log("Image URL:", imageUrl);
+            // 2. build the book with the image URL
+            const book: BookFormData = {
+                title: formData.get("title") as string,
+                author: formData.get("author") as string,
+                category: formData.get("category") as string,
+                description: formData.get("description") as string,
+                userName: user.name,
+                userEmail: user.email,
+                image: imageUrl,
+            };
 
-            // TODO: send title, author, category, description, user name/email and imageUrl to your Express backend
+            // 3. save it through the backend
+            const res = await fetch("http://localhost:9999/add-book", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(book),
+            });
+            const value = await res.json();
+
+            if (value.insertedId) {
+                toast.success("Book added successfully");
+                formElement.reset();
+                setPreview(null);
+                setImageFile(null);
+            } else {
+                toast.error("Failed to add book");
+            }
         } catch {
-            setError("Image upload failed. Try again.");
+            toast.error("Something went wrong. Try again.");
         } finally {
             setUploading(false);
         }
@@ -175,7 +159,7 @@ const AddBookPage = () => {
 
                 <div className="ab-field">
                     <label className="ab-label" htmlFor="image">Book Image</label>
-                    <input className="ab-input ab-file" id="image" name="image" type="file" accept="image/*" onChange={handleImageChange} />
+                    <input className="ab-input ab-file" id="image" type="file" accept="image/*" onChange={handleImageChange} />
                     {preview && <img className="ab-preview" src={preview} alt="Book cover preview" />}
                 </div>
 
@@ -187,12 +171,12 @@ const AddBookPage = () => {
                 <div className="ab-row">
                     <div className="ab-field">
                         <label className="ab-label" htmlFor="userName">User Name</label>
-                        <input className="ab-input" id="userName" name="userName" type="text" value={user.name} readOnly />
+                        <input className="ab-input" id="userName" type="text" value={user?.name ?? ""} readOnly />
                     </div>
 
                     <div className="ab-field">
                         <label className="ab-label" htmlFor="userEmail">User Email</label>
-                        <input className="ab-input" id="userEmail" name="userEmail" type="email" value={user.email} readOnly />
+                        <input className="ab-input" id="userEmail" type="email" value={user?.email ?? ""} readOnly />
                     </div>
                 </div>
 
