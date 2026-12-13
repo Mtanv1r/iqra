@@ -31,6 +31,12 @@ const css = `
 .nav-signin:hover { background: rgba(212,175,55,0.12); }
 .nav-signup { background: #d4af37; color: #06251f; }
 .nav-signup:hover { background: #e6c458; }
+.nav-user { justify-self: end; display: flex; align-items: center; gap: 10px; }
+.nav-avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #d4af37; }
+.nav-avatar-letter { display: flex; align-items: center; justify-content: center; background: rgba(212,175,55,0.15); color: #d4af37; font-weight: 700; }
+.nav-username { color: #f5efdc; white-space: nowrap; }
+.nav-signout { display: flex; align-items: center; justify-content: center; padding: 8px; background: transparent; border: 1px solid #d4af37; border-radius: 8px; color: #d4af37; cursor: pointer; }
+.nav-signout:hover { background: #d4af37; color: #06251f; }
 .nav-toggle { display: none; justify-self: end; background: transparent; border: 1px solid #d4af37; border-radius: 8px; color: #d4af37; font-size: 20px; padding: 6px 12px; cursor: pointer; }
 @media (max-width: 1024px) {
     .nav-bar { grid-template-columns: 1fr auto; }
@@ -39,6 +45,7 @@ const css = `
     .nav-menu.open { display: flex; flex-direction: column; gap: 12px; }
     .nav-links { flex-direction: column; }
     .nav-auth { justify-self: stretch; flex-direction: column; }
+    .nav-user { justify-self: stretch; justify-content: center; }
 }
 `;
 
@@ -51,6 +58,10 @@ const Navbar = () => {
     const {data:session} = authClient.useSession()
     const user = session?.user;
     console.log(user)
+
+    const handleSignout = async () =>{
+        await authClient.signOut();
+    }
 
 
 
@@ -94,15 +105,40 @@ const Navbar = () => {
 
 {/* morning code  */}
                     {
-                        user ? <>
-                        <h1>{user?.name}</h1>
-                        <div>
-                            {user?.email}
-                            <image>
-                                {user?.image}
-                            </image>
-                        </div>
-                        </> : <>   <div className="nav-auth">
+                        user ?(
+    <div className="nav-user">
+        {user.image ? (
+            <img className="nav-avatar" src={user.image} alt={user.name} />
+        ) : (
+            <span className="nav-avatar nav-avatar-letter">
+                {user.name?.charAt(0).toUpperCase()}
+            </span>
+        )}
+
+        <span className="nav-username">{user.name}</span>
+
+        <button
+            type="button"
+            className="nav-signout"
+            aria-label="Sign out"
+            title="Sign out"
+            onClick={handleSignout}
+            // TODO: add sign out functionality
+        >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+        </button>
+    </div>
+) 
+
+                        
+                        :
+
+                        
+                        <>   <div className="nav-auth">
                         <Link href="/signin" className="nav-signin" onClick={closeMenu}>Sign In</Link>
                         <Link href="/signup" className="nav-signup" onClick={closeMenu}>Sign Up</Link>
                     </div></>
