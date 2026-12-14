@@ -1,9 +1,10 @@
 import Image from "next/image";
+import HomeBooks from "./components/homeBooks";
 
 export default function Home() {
   return (
     <div>
-    <h1>this my project</h1>
+   <HomeBooks></HomeBooks>
     </div>
   );
 }

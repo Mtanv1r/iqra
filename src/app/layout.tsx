@@ -43,6 +43,7 @@ import { Toaster } from "react-hot-toast";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import HomeBooks from "./components/homeBooks";
 
 const amiri = Amiri({ subsets: ["arabic", "latin"], weight: ["400", "700"], variable: "--font-heading" });
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-body" });
@@ -57,7 +58,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${amiri.variable} ${poppins.variable}`}>
       <body style={{ fontFamily: "var(--font-body)" }}>
 
-<Navbar></Navbar>        
+<Navbar></Navbar>  
+    
         {children}
 <Footer></Footer>
  <Toaster position="top-center" />
