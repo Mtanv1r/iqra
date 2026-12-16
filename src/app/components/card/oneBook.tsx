@@ -49,7 +49,7 @@ const OneBook = ({ elm }: { elm: BookData }) => {
                 <p className="ob-author">by {elm.author}</p>
                 <p className="ob-desc">{elm.description}</p>
 
-                <Link href={`/card/${id}`} className="ob-btn">
+                <Link href={`/all-books/${elm._id}`} className="ob-btn">
                     Details
                 </Link>
             </div>

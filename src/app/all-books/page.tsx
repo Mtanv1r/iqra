@@ -1,5 +1,6 @@
 import React from "react";
 import OneBook, { BookData } from "@/app/components/card/oneBook"; // adjust the path to your folders
+import Link from "next/link";
 
 const css = `
 .ab-page { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
@@ -15,6 +16,8 @@ const AllBooksPage = async () => {
     const res = await fetch("http://localhost:9999/all-books", { cache: "no-store" });
     const data: BookData[] = await res.json();
 
+
+
     return (
         <div className="ab-page">
             <style>{css}</style>
@@ -26,7 +29,10 @@ const AllBooksPage = async () => {
             ) : (
                 <div className="ab-grid">
                     {data.map((elm) => (
-                        <OneBook key={elm._id} elm={elm} />
+                        
+                   <OneBook key={elm._id} elm={elm}  />
+              
+                        
                     ))}
                 </div>
             )}
