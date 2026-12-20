@@ -5,6 +5,7 @@ import { auth } from "@/app/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import UpdateButton from "@/app/my-books/updateButton";
+import DeletButton from "../components/deletButton";
 
 interface BookData {
     _id: string;
@@ -90,7 +91,8 @@ const Page = async () => {
                             <div className="mb-actions">
                                 {/* <button className="mb-btn mb-update" type="button">Update</button> */}
                                 <UpdateButton book={book} />
-                                <button className="mb-btn mb-delete" type="button">Delete</button>
+                                {/* <button className="mb-btn mb-delete" type="button">Delete</button> */}
+                               <DeletButton ></DeletButton>
                             </div>
                         </div>
                     ))}
