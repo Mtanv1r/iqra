@@ -62,6 +62,7 @@ const Page = async () => {
         { cache: "no-store" }
     );
     const data: BookData[] = await res.json();
+    // console.log(data)
 
     return (
         <div className="mb-page">
@@ -89,10 +90,10 @@ const Page = async () => {
                             </div>
 
                             <div className="mb-actions">
-                                {/* <button className="mb-btn mb-update" type="button">Update</button> */}
+                              
                                 <UpdateButton book={book} />
-                                {/* <button className="mb-btn mb-delete" type="button">Delete</button> */}
-                               <DeletButton ></DeletButton>
+                                
+                               <DeletButton id={book._id}  ></DeletButton>
                             </div>
                         </div>
                     ))}
