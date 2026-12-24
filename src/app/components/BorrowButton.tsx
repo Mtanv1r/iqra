@@ -22,16 +22,30 @@ const BorrowButton = ({data }) => {
     const user = session?.user;
     // console.log(data)
     // console.log(user)
-    const handleBorrow =()=>{
+    const handleBorrow = async ()=>{
         const info ={
             username:user?.name,
             email:user?.email,
             ...data,
         }
+
+        console.log(info)
+
+        const res=await fetch('http://localhost:9999/borrow',{
+            method:'POST',
+            headers:{
+                'Content-Type':'application/json'
+            },
+            body:JSON.stringify(data)
+        })
+        const borrowData = await res.json()
+        console.log(borrowData)
+       
+
     }
     return (
         <div>
-               <button className="bd-btn" type="button">
+               <button className="bd-btn" type="button" onClick={handleBorrow}>
                         Borrow This Book
                     </button>
         </div>
