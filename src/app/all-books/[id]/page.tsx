@@ -1,3 +1,4 @@
+import BorrowButton from "@/app/components/BorrowButton";
 import React from "react";
 
 interface BookData {
@@ -64,9 +65,10 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
 
                     <p className="bd-added">Added by {data.userName}</p>
 
-                    <button className="bd-btn" type="button">
+                    {/* <button className="bd-btn" type="button">
                         Borrow This Book
-                    </button>
+                    </button> */}
+                    <BorrowButton data={data}></BorrowButton>
                 </div>
             </div>
         </div>
