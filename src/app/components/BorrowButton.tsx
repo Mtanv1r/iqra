@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { authClient } from '../lib/auth-client';
+import { toast } from 'react-hot-toast';
 
 
 interface BookData {
@@ -29,7 +30,7 @@ const BorrowButton = ({data }) => {
             ...data,
         }
 
-        console.log(info)
+        // console.log(info)
 
         const res=await fetch('http://localhost:9999/borrow',{
             method:'POST',
@@ -39,8 +40,6 @@ const BorrowButton = ({data }) => {
             body:JSON.stringify(data)
         })
         const borrowData = await res.json()
-        console.log(borrowData)
-       
 
     }
     return (
